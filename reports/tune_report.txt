@@ -1,0 +1,17 @@
+=== Robust-change tuning on 100000 bars (2025-05-22 -> 2026-10-20) ===
+A change is accepted only if it improves expectancy AND drawdown on BOTH independent halves.
+
+default (hours 7-20, market)           train[n= 1285 wr=0.388 pf=0.912 expR=-0.050 dd= 36.1% net=-2.93] test[n=  855 wr=0.394 pf=0.926 expR=-0.039 dd= 21.4% net=-1.67]
+limit 6 bars retest                    train[n=  917 wr=0.414 pf=0.987 expR=-0.004 dd= 14.5% net=-0.34] test[n=  621 wr=0.412 pf=0.997 expR=+0.002 dd= 11.9% net=-0.05]
+limit 12 bars retest                   train[n=  924 wr=0.415 pf=0.979 expR=-0.009 dd= 14.1% net=-0.55] test[n=  610 wr=0.408 pf=0.975 expR=-0.011 dd= 13.3% net=-0.43]
+limit 24 bars retest                   train[n=  886 wr=0.424 pf=1.019 expR=+0.014 dd= 11.7% net=+0.49] test[n=  590 wr=0.417 pf=1.007 expR=+0.008 dd= 11.2% net=+0.12] ACCEPTED
+hours 7-13 + limit 6                   train[n=  444 wr=0.410 pf=0.987 expR=-0.004 dd= 14.2% net=-0.17] test[n=  302 wr=0.434 pf=1.111 expR=+0.066 dd=  9.1% net=+0.99]
+hours 7-12 + limit 6                   train[n=  378 wr=0.415 pf=1.002 expR=+0.005 dd= 13.5% net=+0.02] test[n=  262 wr=0.427 pf=1.074 expR=+0.046 dd=  9.6% net=+0.57] ACCEPTED
+hours 7-13 + limit 6 + breakeven       train[n=  459 wr=0.342 pf=0.939 expR=-0.029 dd= 15.3% net=-0.72] test[n=  313 wr=0.367 pf=1.207 expR=+0.097 dd=  5.7% net=+1.59]
+limit 6 + gap 4                        train[n=  860 wr=0.416 pf=0.997 expR=+0.002 dd= 13.5% net=-0.07] test[n=  591 wr=0.415 pf=1.021 expR=+0.016 dd= 11.8% net=+0.36] ACCEPTED
+hours 7-13 + limit 6 + gap 4           train[n=  411 wr=0.416 pf=1.020 expR=+0.015 dd=  8.9% net=+0.25] test[n=  287 wr=0.436 pf=1.124 expR=+0.073 dd=  9.5% net=+1.05] ACCEPTED
+hours 7-12 + limit 6 + gap 4           train[n=  350 wr=0.420 pf=1.031 expR=+0.022 dd=  9.4% net=+0.32] test[n=  248 wr=0.431 pf=1.090 expR=+0.055 dd=  9.8% net=+0.66] ACCEPTED
+hours 7-11 + limit 6 + gap 4           train[n=  287 wr=0.418 pf=1.030 expR=+0.022 dd=  7.5% net=+0.26] test[n=  204 wr=0.426 pf=1.065 expR=+0.041 dd=  8.8% net=+0.39] ACCEPTED
+hours 6-12 + limit 6 + gap 4           train[n=  403 wr=0.412 pf=1.003 expR=+0.005 dd=  9.0% net=+0.03] test[n=  278 wr=0.457 pf=1.175 expR=+0.099 dd=  6.8% net=+1.41] ACCEPTED
+hours 7-12 + limit 6 + gap 4 + spread<=0.15 train[n=  312 wr=0.426 pf=1.057 expR=+0.036 dd=  8.0% net=+0.52] test[n=  248 wr=0.431 pf=1.090 expR=+0.055 dd=  9.8% net=+0.66] ACCEPTED
+hours 6-12 + limit 6 + gap 4 + spread<=0.15 train[n=  363 wr=0.416 pf=1.021 expR=+0.016 dd=  7.8% net=+0.23] test[n=  278 wr=0.457 pf=1.175 expR=+0.099 dd=  6.8% net=+1.41] ACCEPTED

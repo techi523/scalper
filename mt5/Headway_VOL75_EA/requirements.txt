@@ -1,0 +1,6 @@
+# Research pipeline dependencies (verified with pandas 3.0.6, numpy 2.5.3).
+pandas>=3.0.6
+numpy>=2.5.3
+
+# Optional: required only by research/tick_data_collector.py for live MT5 tick collection.
+# MetaTrader5

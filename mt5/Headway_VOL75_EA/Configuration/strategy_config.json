@@ -1,0 +1,12 @@
+{
+  "status": "NO_VALID_STRATEGY",
+  "enabled": false,
+  "mode": "DISABLED",
+  "selected_strategy": null,
+  "magic": 75112601,
+  "symbol": "VOL_75",
+  "demo_only": true,
+  "allow_live": false,
+  "require_validated_selection": true,
+  "warning": "Do not enable trading without a validated selection and explicit demo authorization."
+}

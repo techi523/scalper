@@ -1,0 +1,78 @@
+===== train: n=1285 expR=-0.050 wr=0.388
+-- by strategy:
+            size   mean
+strategy               
+A_pullback   827 -0.073
+B_breakout   386 -0.036
+C_meanrev     72  0.131
+-- by regime:
+            size   mean
+regime                 
+RANGE        349 -0.003
+TRANSITION   109 -0.034
+TREND        827 -0.073
+-- by side:
+      size   mean
+side             
+-1     623 -0.036
+ 1     662 -0.064
+-- by weekday:
+         size   mean
+weekday             
+0         246  0.124
+1         261 -0.077
+2         266 -0.117
+3         247 -0.100
+4         265 -0.073
+-- by exit_reason:
+             size   mean
+exit_reason             
+SL            759 -1.009
+TIME           58  0.156
+TP            468  1.479
+-- by strategy x regime:
+                       size   mean
+strategy   regime                 
+A_pullback TREND        827 -0.073
+B_breakout RANGE        277 -0.038
+           TRANSITION   109 -0.034
+C_meanrev  RANGE         72  0.131
+===== test: n=855 expR=-0.039 wr=0.394
+-- by strategy:
+            size   mean
+strategy               
+A_pullback   539 -0.017
+B_breakout   249 -0.065
+C_meanrev     67 -0.128
+-- by regime:
+            size   mean
+regime                 
+RANGE        229 -0.064
+TRANSITION    87 -0.116
+TREND        539 -0.017
+-- by side:
+      size   mean
+side             
+-1     469 -0.036
+ 1     386 -0.044
+-- by weekday:
+         size   mean
+weekday             
+0         165 -0.148
+1         168 -0.084
+2         184  0.075
+3         158  0.064
+4         180 -0.106
+-- by exit_reason:
+             size   mean
+exit_reason             
+SL            496 -1.007
+TIME           47  0.102
+TP            312  1.477
+-- by strategy x regime:
+                       size   mean
+strategy   regime                 
+A_pullback TREND        539 -0.017
+B_breakout RANGE        162 -0.038
+           TRANSITION    87 -0.116
+C_meanrev  RANGE         67 -0.128

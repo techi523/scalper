@@ -1,0 +1,32 @@
+{
+  "data": {
+    "path": "C:\\Users\\Admin\\Desktop\\scalper\\mt5\\Headway_VOL75_EA\\data\\raw\\VOL_75_M5.csv",
+    "sha256": "77769898891824ee9c3c640656822d3f763ac65880e5ba48840e6f5a64155388",
+    "bars": 9750,
+    "first_time": "2026-11-07T13:10:00",
+    "last_time": "2026-12-11T12:35:00",
+    "time_label_caveat": "Raw epoch labels are broker/server bar times; they are not independently verified UTC."
+  },
+  "costs": {
+    "spread_points": 100.0,
+    "slippage_points": 10.0,
+    "commission_per_lot": 0.0,
+    "point": 1e-06,
+    "tick_size": 1e-06,
+    "tick_value": 1.0,
+    "volume_min": 0.01
+  },
+  "acceptance": {
+    "min_dev_trades": 100,
+    "min_holdout_trades": 50,
+    "min_profit_factor": 1.2,
+    "max_account_drawdown_pct": 10.0,
+    "risk_pct": 0.5,
+    "starting_balance": 100.0,
+    "current_balance": 4856.68
+  },
+  "seed": 75112601,
+  "walk_forward": "three chronological folds after 70% development split",
+  "random_controls": 20,
+  "multiple_testing": "Benjamini-Hochberg q<=0.10"
+}

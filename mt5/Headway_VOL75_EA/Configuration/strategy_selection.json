@@ -1,0 +1,49 @@
+{
+  "status": "NO_VALID_STRATEGY",
+  "validated": false,
+  "selected_strategy": null,
+  "selected_mode": "DISABLED",
+  "reason": "MIN_LOT_INFEASIBLE_ON_100_USC; NO_ACCEPTED_STRATEGY",
+  "generated_at_utc": "2026-12-12T07:43:14.124739+00:00",
+  "data_sha256": "77769898891824ee9c3c640656822d3f763ac65880e5ba48840e6f5a64155388",
+  "source_data": "C:\\Users\\Admin\\Desktop\\scalper\\mt5\\Headway_VOL75_EA\\data\\raw\\VOL_75_M5.csv",
+  "acceptance": {
+    "min_dev_trades": 100,
+    "min_holdout_trades": 50,
+    "min_profit_factor": 1.2,
+    "max_account_drawdown_pct": 10.0,
+    "risk_pct": 0.5,
+    "starting_balance": 100.0,
+    "current_balance": 4856.68
+  },
+  "feasibility": {
+    "100": {
+      "starting_balance": 100.0,
+      "risk_budget": 0.5,
+      "trades_executed": 0,
+      "trades_skipped_min_lot": 317,
+      "ending_balance": 100.0,
+      "net_currency": 0.0,
+      "max_drawdown_pct": 0.0,
+      "median_min_lot_loss": 21.586785714268764,
+      "min_min_lot_loss": 13.83500000000435,
+      "max_min_lot_loss": 61.070000000013074,
+      "any_trade_feasible": false
+    },
+    "current": {
+      "starting_balance": 4856.68,
+      "risk_budget": 24.2834,
+      "trades_executed": 199,
+      "trades_skipped_min_lot": 118,
+      "ending_balance": 4978.815357140801,
+      "net_currency": 122.1353571408116,
+      "max_drawdown_pct": 6.326577174004895,
+      "median_min_lot_loss": 21.586785714268764,
+      "min_min_lot_loss": 13.83500000000435,
+      "max_min_lot_loss": 61.070000000013074,
+      "any_trade_feasible": true
+    }
+  },
+  "accepted_count": 0,
+  "selected_metrics": null
+}

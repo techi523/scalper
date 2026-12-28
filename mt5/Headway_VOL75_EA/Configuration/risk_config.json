@@ -1,0 +1,16 @@
+{
+  "starting_balance_usc": 100.0,
+  "current_balance_usc": 4856.68,
+  "risk_per_trade_pct": 0.5,
+  "max_risk_per_trade_pct": 1.0,
+  "max_daily_loss_pct": 2.0,
+  "max_drawdown_pct": 10.0,
+  "max_open_positions": 1,
+  "max_research_positions": 5,
+  "max_aggregate_risk_pct": 1.5,
+  "max_margin_usage_pct": 20.0,
+  "min_margin_level_pct": 300.0,
+  "no_martingale": true,
+  "no_grid": true,
+  "no_averaging_down": true
+}

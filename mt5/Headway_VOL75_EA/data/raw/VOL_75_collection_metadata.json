@@ -1,0 +1,56 @@
+{
+  "collected_at_utc": "2026-12-11T10:37:26.393291+00:00",
+  "terminal_path": "C:\\Program Files\\Headway MT5 Terminal\\terminal64.exe",
+  "account_currency": "USC",
+  "account_balance": 4856.68,
+  "account_equity": 4856.68,
+  "account_leverage": 1000,
+  "symbol": "VOL_75",
+  "description": "Volatility 75 Synthetic Index",
+  "path": "Synthetics\\VOL_75",
+  "digits": 6,
+  "point": 1e-06,
+  "tick_size": 1e-06,
+  "tick_value": 1.0,
+  "contract_size": 1.0,
+  "volume_min": 0.01,
+  "volume_max": 100.0,
+  "volume_step": 0.01,
+  "stops_level": 0,
+  "freeze_level": 0,
+  "spread_points": 99,
+  "trade_mode": 4,
+  "filling_mode": 3,
+  "bid": 75.564619,
+  "ask": 75.564718,
+  "time": 1796992534,
+  "bars": {
+    "M1": {
+      "requested": 30000,
+      "count": 30000,
+      "first_server_epoch": 1795181040,
+      "last_server_epoch": 1796991960,
+      "first_utc_label": "2026-11-20 13:24:00",
+      "last_utc_label": "2026-12-11 12:26:00",
+      "path": "C:\\Users\\Admin\\Desktop\\scalper\\mt5\\Headway_VOL75_EA\\data\\raw\\VOL_75_M1.csv"
+    },
+    "M5": {
+      "requested": 10000,
+      "count": 10000,
+      "first_server_epoch": 1793982000,
+      "last_server_epoch": 1796992500,
+      "first_utc_label": "2026-11-06 16:20:00",
+      "last_utc_label": "2026-12-11 12:35:00",
+      "path": "C:\\Users\\Admin\\Desktop\\scalper\\mt5\\Headway_VOL75_EA\\data\\raw\\VOL_75_M5.csv"
+    },
+    "M15": {
+      "requested": 5000,
+      "count": 5000,
+      "first_server_epoch": 1792482300,
+      "last_server_epoch": 1796992200,
+      "first_utc_label": "2026-10-20 07:45:00",
+      "last_utc_label": "2026-12-11 12:30:00",
+      "path": "C:\\Users\\Admin\\Desktop\\scalper\\mt5\\Headway_VOL75_EA\\data\\raw\\VOL_75_M15.csv"
+    }
+  }
+}

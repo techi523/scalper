@@ -1,0 +1,86 @@
+
+=== DATASET: MT5 export: XAUUSD_M5.csv  (100000 bars, 2025-05-22 -> 2026-10-20) ===
+
+-- Default (un-optimised) parameters, chronological 60/40 split, RESEARCH sizing (R-multiples)
+baseline train: n_trades=1161  win_rate=0.372  profit_factor=0.839  expectancy_r=-0.097  max_drawdown_pct=50.243  net_profit=-4.430
+baseline test : n_trades=793  win_rate=0.414  profit_factor=1.008  expectancy_r=0.008  max_drawdown_pct=21.361  net_profit=0.163
+regime   train: n_trades=1285  win_rate=0.388  profit_factor=0.912  expectancy_r=-0.050  max_drawdown_pct=36.100  net_profit=-2.932
+regime   test : n_trades=855  win_rate=0.394  profit_factor=0.926  expectancy_r=-0.039  max_drawdown_pct=21.351  net_profit=-1.674
+
+-- PRODUCTION tradability config (hours 7-12, retest-limit entries, 4-bar entry gap, spread<=0.15*ATR; research sizing)
+prod     train: n_trades=312  win_rate=0.426  profit_factor=1.057  expectancy_r=0.036  max_drawdown_pct=8.049  net_profit=0.518
+prod     test : n_trades=248  win_rate=0.431  profit_factor=1.090  expectancy_r=0.055  max_drawdown_pct=9.798  net_profit=0.662
+prod     full: n_trades=560  win_rate=0.429  profit_factor=1.072  expectancy_r=0.045  max_drawdown_pct=9.798  net_profit=1.214
+
+Regime strategy by strategy (test):
+              n  win_rate  exp_R  net_pnl
+strategy                                 
+A_pullback  539     0.403 -0.017   -0.577
+B_breakout  249     0.382 -0.065   -0.731
+C_meanrev    67     0.373 -0.128   -0.367
+
+By hour (test):
+       n  win_rate  exp_R  net_pnl
+hour                              
+7     71     0.437  0.067    0.218
+8     74     0.405  0.023    0.053
+9     70     0.443  0.092    0.295
+10    67     0.433  0.043    0.129
+11    58     0.414  0.003    0.037
+12    62     0.419  0.001   -0.032
+13    50     0.360 -0.109   -0.276
+14    67     0.269 -0.353   -1.070
+15    82     0.415  0.031    0.072
+16    87     0.356 -0.121   -0.511
+17    83     0.386 -0.092   -0.382
+18    43     0.372 -0.087   -0.156
+19    39     0.410 -0.043   -0.069
+20     2     0.500  0.244    0.017
+
+-- Spread sensitivity (baseline, test): expectancy in R
+  spread x0.5: n_trades=785  win_rate=0.420  profit_factor=1.046  expectancy_r=0.028  max_drawdown_pct=19.087  net_profit=1.004
+  spread x1.0: n_trades=793  win_rate=0.414  profit_factor=1.008  expectancy_r=0.008  max_drawdown_pct=21.361  net_profit=0.163
+  spread x1.5: n_trades=797  win_rate=0.404  profit_factor=0.960  expectancy_r=-0.018  max_drawdown_pct=23.206  net_profit=-0.830
+  spread x2.0: n_trades=804  win_rate=0.398  profit_factor=0.932  expectancy_r=-0.035  max_drawdown_pct=23.582  net_profit=-1.425
+
+-- Walk-forward (3 folds, random search with stability penalty, regime strategies)
+  {"fold": 0, "params": {"ema_fast": 8, "ema_slow": 50, "rsi_period": 9, "adx_trend_min": 30.0, "atr_stop_mult": 1.5, "reward_risk": 1.0, "max_hold_bars": 48}, "train_score": -0.026, "oos_exp_r": 0.143, "oos_n": 20, "oos_pf": 1.277}
+  {"fold": 1, "params": {"ema_fast": 8, "ema_slow": 30, "rsi_period": 14, "adx_trend_min": 30.0, "atr_stop_mult": 1.0, "reward_risk": 1.0, "max_hold_bars": 48}, "train_score": 0.006, "oos_exp_r": -0.112, "oos_n": 35, "oos_pf": 0.833}
+  {"fold": 2, "params": {"ema_fast": 12, "ema_slow": 21, "rsi_period": 7, "adx_trend_min": 25.0, "atr_stop_mult": 2.5, "reward_risk": 2.0, "max_hold_bars": 48}, "train_score": -0.042, "oos_exp_r": -0.01, "oos_n": 120, "oos_pf": 0.977}
+  OOS combined: n_trades=175  win_rate=0.366  profit_factor=0.973  expectancy_r=-0.013  max_drawdown_pct=7.465  net_profit=-0.143
+  Monte Carlo (0.5% risk/trade): {"dd_median": 9.15, "dd_p95": 17.01, "prob_profit": 0.44, "final_return_p5": -14.03, "final_return_median": -1.45}
+  ACCEPTANCE {'min_oos_trades': 100, 'min_expectancy_r': 0.05, 'min_profit_factor': 1.2, 'max_drawdown_pct': 20.0, 'mc_dd95_pct': 30.0, 'min_profitable_folds_frac': 0.6}
+  RESULT: FAIL  {'oos_trades': True, 'expectancy_r': False, 'profit_factor': False, 'max_drawdown': True, 'mc_dd95': True, 'fold_consistency': False}
+
+-- Account-enforced run ($10 cent account, real risk gate, production config)
+  signals generated=840  trades taken=34  final equity=$10.43
+      233  RISK: Minimum lot 0.01 would risk $0.07 (0.7% 
+      154  RISK: Minimum lot 0.01 would risk $0.06 (0.6% 
+      151  RISK: Minimum lot 0.01 would risk $0.08 (0.8% 
+       88  RISK: Minimum lot 0.01 would risk $0.05 (0.5% 
+
+=== $10 CENT-ACCOUNT FEASIBILITY (specs read live from Headway demo; re-verify) ===
+{
+  "equity": 10.0,
+  "risk_budget": 0.05,
+  "min_lot": 0.01,
+  "loss_at_min_lot_for_stop": 0.02,
+  "loss_pct_of_equity": 0.2,
+  "spread_cost_min_lot": 0.003,
+  "margin_required_min_lot": 0.0412,
+  "max_stop_distance_within_budget": 5.0,
+  "feasible_within_risk_budget": true
+}
+
+=== $79.80 STANDARD-ACCOUNT FEASIBILITY (ASSUMED specs, verify with your broker) ===
+{
+  "equity": 79.8,
+  "risk_budget": 0.399,
+  "min_lot": 0.01,
+  "loss_at_min_lot_for_stop": 2.0,
+  "loss_pct_of_equity": 2.51,
+  "spread_cost_min_lot": 0.3,
+  "margin_required_min_lot": 8.2462,
+  "max_stop_distance_within_budget": 0.399,
+  "feasible_within_risk_budget": false
+}
